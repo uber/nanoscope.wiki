@@ -1,0 +1,1 @@
+Method tracing visualizer built to handle millions of calls.
