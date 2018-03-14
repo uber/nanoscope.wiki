@@ -1,6 +1,28 @@
 Fork of AOSP that enables Nanoscope's extremely low-overhead method tracing.
 
+* [Overview](#overview)
+	* [Goal](#goal)
+	* [Strategy](#strategy)
+* [API](#api)
+	* [System Property API](#system-property-api)
+	* [Java API](#java-api)
+* [Trace File Format](#trace-file-format)
+* [Trace Data Buffer](#trace-data-buffer)
+* [Writing to the Buffer](#writing-to-the-buffer)
+	* [General Strategy](#general-strategy)
+	* [Interpreter](#interpreter)
+	* [Compiler](#compiler)
+* [Flushing the Buffer](#flushing-the-buffer)
+* [Generic Timer Register](#generic-timer-register)
+	* [Interpreter](#interpreter-1)
+	* [Compiler](#compiler-1)
+		* [CodeGeneratorARM64](#codegeneratorarm64)
+		* [CodeGeneratorARM](#codegeneratorarm)
+* [Trace Extensions](#trace-extensions)
+
 ## Overview
+
+[GitHub Repo](https://github.com/uber/nanotracer-art)
 
 ### Goal
 
@@ -14,7 +36,7 @@ Trace every Java method with minimal instrumentation overhead.
 
 ## API
 
-### System property API
+### System Property API
 
 * `nanoscope-propertywatcher.h`
 
@@ -217,10 +239,10 @@ convertToNanoseconds(ptr) {
 }
 ```
 
-## The Generic Timer Register
+## Generic Timer Register
 
 * `thread.cc`
-	* `generic_timer_frequency()`
+	* `generic_timer_count()`
 
 Reporting the current time is a potential bottleneck for instrumentation performance. To reduce the overhead of calculating the current timestamp and to simplify the generated machine code, we read directly from ARM's [Generic Timer Register](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.ddi0500g/ch10s03s02.html).
 
@@ -261,9 +283,9 @@ Once we have this register properly defined, generating the proper instruction i
 __ Mrs(timestamp, (SystemRegister) SYS_CNTVCT_EL0);
 ```
 
-##### CodeGeneratorARM32
+##### CodeGeneratorARM
 
-Similarly to the 64-bit code generator, `CodeGeneratorARM32` also lacks a definition of the `cntvct_el0` system register. To make matters worse, the its assembler doesn't even support the the instruction we need (`mrrc`). So the first step is to implement the code generation logic for `mrrc` in `assembler_thumb2.cc`:
+Similarly to the 64-bit code generator, the 32-bit version, `CodeGeneratorARM`, also lacks a definition of the `cntvct_el0` system register. To make matters worse, its assembler doesn't even support the the instruction we need (`mrrc`). So the first step is to implement the code generation logic for `mrrc` in `assembler_thumb2.cc`:
 
 ```c++
 void Thumb2Assembler::mrrc(Register r1, Register r2, int opc1, int coproc, int crm) {
