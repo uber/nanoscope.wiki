@@ -1,7 +1,7 @@
 NanoScope is comprised of three main components:
 
 #### [[Nanoscope ROM | Architecture:-Nanoscope-ROM]]
-Fork of AOSP that enables NanoScope's extremely low-overhead method tracing.
+Fork of AOSP that enables Nanoscope's extremely low-overhead method tracing.
 
 #### [[Nanoscope Visualizer | Architecture:-Nanoscope-Visualizer]]
 Method tracing visualizer built to handle millions of calls.
