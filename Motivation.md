@@ -1,9 +1,9 @@
 Nanoscope is optimized to provide extremely low profiling overhead and complete instrumentation. When you use Nanoscope you can see an accurate picture of every single java method and framework in your app.
 
 Nanoscope requires installing a custom ROM. By making this tradeoff, Nanoscope was designed in a way that only adds percentage points of overhead and can expose additional OS metadata. Nanoscope makes it easy to answer questions about local app builds such as the following:
-* Why is my `ExpermentManager.isTreated()` call, which I execute thousands of times, always 20us slower than I expect?
-* Why does it take so long to create instantiate a Dagger component when the components constructor is basically empty?
-* Why are my text view’s being inflated slow?
+1. Why is my `ExpermentManager.isTreated()` call, which I execute thousands of times, always 20us slower than I expect?
+2. Why does it take so long to create instantiate a Dagger component when the components constructor is basically empty?
+3. Why are my text view’s being inflated slow?
 
 ## Comparisons
 
@@ -17,8 +17,11 @@ However, when the instrumentation is enabled on an application it [prevents all 
 _This makes Android Studio's instrumentation unsuitable for answering the questions posted at the top of this page._
 
 ### Sampling
+When running sampling, every single sample requires unwinding the stack frame. This means each sample takes O(STACK_DEPTH) time. This overhead isn't a big concern if you are sampling periodically. However, if you are trying to answer question (1) from the top of this document you would need to sample so frequently that you'll distort the behavior of your application and draw incorrect conclusions.
 
-For example ... Profilo has better performance. But still suffers from this issue when used to locally analyze a single application trace.
+This sampling overhead is particularly noticeable if you are using the sampling that ships with Android Studio since the default Android stack unwinder eagerly does name lookups. A custom stack unwinder, like the one used in Profilio, can be a lot faster. But it still can't give you a complete picture when used to profile a single app run.
+
+_This makes Android Studio's instrumentation unsuitable for answering the questions posted at the top of this page when used during local development._
 
 ### Application Layer Instrumention
 
