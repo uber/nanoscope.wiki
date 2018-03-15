@@ -24,5 +24,8 @@ This sampling overhead is particularly noticeable if you are using the sampling 
 _This makes sampling approaches unsuitable for answering the questions posted at the top of this page when used during local development._
 
 ### Application Layer Instrumention
+You could instrument your own method calls directly inside your app. If you wanted to do this in a scalable way you could write a bytecode transform that adds instrumentation into every single method within your app as a build step ([ex1](https://www.youtube.com/watch?v=zuEYi7AyDXc), [ex2](https://code.facebook.com/posts/747457662026706/performance-instrumentation-for-android-apps/)).
 
+However, instrumentation that is built into your app can not instrument method calls within the Android frameworks since you have no way to modify the app frameworks. They aren't included as a part of your app's binary.
 
+_This makes app layer instrumentation unsuitable for answering question (3) posted at the top of this page._
