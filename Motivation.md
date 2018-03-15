@@ -7,7 +7,7 @@ Nanoscope requires installing a custom ROM. By making this tradeoff, Nanoscope w
 
 ## Comparisons
 
-Lots of existing profilers exist. Why write a new one?
+Lots of existing profilers exist. **Why write a new one**? Because none of the existing profilers allow us to quickly answer the above questions when used during local development.
 
 ### Android Studio's Instrumentation
 Android Studio's instrumentation is built in a way that minimizes its overhead when it isn't being used. This is a smart tradeoff since instrumentation code is shipped as a part of every single phone regardless of whether instrumentation is enabled.
