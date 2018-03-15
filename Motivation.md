@@ -2,8 +2,8 @@ Nanoscope is optimized to provide extremely low profiling overhead and complete 
 
 Nanoscope requires installing a custom ROM. By making this tradeoff, Nanoscope was designed in a way that only adds percentage points of overhead and can expose additional OS metadata. Nanoscope makes it easy to answer questions about local app builds such as the following:
 1. Why is my `ExpermentManager.isTreated()` call, which I execute thousands of times, always 20us slower than I expect?
-2. Why does it take so long to create instantiate a Dagger component when the components constructor is basically empty?
-3. Why are my text view’s being inflated slow?
+2. Why does it take so long to instantiate a Dagger component when the components constructor is basically empty?
+3. Why are my TextView’s being inflated slow?
 
 ## Comparisons
 
