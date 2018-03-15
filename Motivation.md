@@ -9,12 +9,19 @@ Nanoscope requires installing a custom ROM. By making this tradeoff, Nanoscope w
 
 Lots of existing profilers exist. Why write a new one?
 
-### AOSP Instrumentation
+### Android Studio's Instrumentation
+Android Studio's instrumentation is built in a way that minimizes its overhead when it isn't being used. This is a smart tradeoff since instrumentation code is shipped as a part of every single phone regardless of whether instrumentation is enabled.
+
+However, when the instrumentation is enabled on an application it prevents all JIT/AOT compiled code from running.
+
+https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/instrumentation.h#L54
+
+ Ie, your app runs using a line-by-line interpreter. This makes your app a couple times slower. In addition to this, for every single java method that is instrumented 100s of C++ lines are executed. The overall effect: your application runs an order of magnitude slower when using the instrumentation that is built into AOSP.
 
 ### Sampling
 
 For example ... Profilo has better performance. But still suffers from this issue when used to locally analyze a single application trace.
 
-### Application Layer Instrumenation
+### Application Layer Instrumention
 
 
