@@ -10,7 +10,7 @@ Nanoscope requires installing a custom ROM. By making this tradeoff, Nanoscope c
 Lots of existing profilers exist. **Why write a new one**? Because existing profilers don't allow us to quickly answer all of the the above questions when used during local development.
 
 ### Android Studio's Instrumentation
-Android Studio's instrumentation is built in a way that minimizes its overhead when it isn't being used. Only one branch condition is executed inside the class linker. This is a smart tradeoff since instrumentation code is shipped as a part of every single phone regardless of whether instrumentation is enabled.
+Android Studio's instrumentation is built in a way that minimizes its overhead when it isn't being used. This is a smart tradeoff since instrumentation code is shipped as a part of every single phone regardless of whether the phones are ever used for debugging performance.
 
 However, when the instrumentation is enabled on an application it [prevents all JIT/AOT compiled code](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/instrumentation.h#L54) from running. Ie, your app runs using a line-by-line interpreter. This makes your app a couple times slower. In addition to this, for every single java method that is instrumented 100s of C++ lines are executed. The overall effect: your application runs an order of magnitude slower when using the instrumentation that is built into AOSP.
 
