@@ -21,7 +21,7 @@ When running sampling, every single sample requires unwinding the stack frame. T
 
 This sampling overhead is particularly noticeable if you are using the sampling that ships with Android Studio since the default Android stack unwinder eagerly does name lookups. A custom stack unwinder, like the one used in Profilio, can be a lot faster. But it still can't give you a complete picture when used to profile a single app run.
 
-_This makes Android Studio's instrumentation unsuitable for answering the questions posted at the top of this page when used during local development._
+_This makes sampling approaches unsuitable for answering the questions posted at the top of this page when used during local development._
 
 ### Application Layer Instrumention
 
