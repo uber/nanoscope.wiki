@@ -1,4 +1,4 @@
-Nanoscope is optimized to provide extremely low profiling overhead and complete instrumentation. When you use Nanoscope you can see an accurate picture of every single java method in your app and framework.
+Nanoscope is optimized to provide extremely [low profiling overhead](https://github.com/uber/nanotracer-art/commit/27bf42b1769db638b952452bdfe52bf72dbac2f9) and complete instrumentation. When you use Nanoscope you can see an accurate picture of every single java method in your app and framework.
 
 Nanoscope requires installing a custom ROM. By making this tradeoff, Nanoscope could be built in a way that only adds percentage points of overhead and exposes additional OS metadata. Nanoscope makes it easy to answer questions about local app builds such as the following:
 1. Why is my `ExpermentManager.isTreated()` call, which I execute thousands of times a second, always 20us slower than I expect?
