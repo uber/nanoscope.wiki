@@ -302,7 +302,3 @@ The code above writes the raw bits required to generate the `mrrc` instruction w
 ```c++
 __ mrrc(temp1, temp2, 0b0001, 0b1111, 0b1110);
 ```
-
-## Trace Extensions
-
-In addition to Java methods, there are other events that we trace.
