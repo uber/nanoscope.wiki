@@ -44,7 +44,7 @@ for event in events:
 
 ### Viewport Culling
 
-Without filtering out off-screen events, we don't gain much by playing with data resolution. For example, at our most zoomed-in, we'll display events of any duration since our minimum event duration at that zoom level is very small. Without any other restrictions, we'd be rendering all events in the dataset. To limit the number of events we attempt to render, we also filter out off-screen events. This allows us to show very small events at our most zoomed-in since our viewport only covers a small portion of the dataset as seen in the GIF above.
+Without filtering out off-screen events, we wouldn't gain much by playing with data resolution. For example, our minimum event duration at our highest zoom levels is very small, so without any other restrictions, we'd be rendering all events in the dataset. To limit the number of events we attempt to render, we also filter out off-screen events. This allows us to show very small events at our most zoomed-in since our viewport only covers a small portion of the dataset as seen in the GIF above.
 
 ###### Algorithm
 
