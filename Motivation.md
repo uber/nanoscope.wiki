@@ -14,16 +14,30 @@ Android Studio's instrumentation is built in a way that minimizes its overhead w
 
 However, when the instrumentation is enabled on an application it [prevents all JIT/AOT compiled code](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/instrumentation.h#L54) from running. Ie, your app runs using a line-by-line interpreter. This makes your app a couple times slower. In addition to this, for every single java method that is instrumented hundreds of additional C++ lines are executed ([some example lines](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/trace.cc#L915)). The overall effect: your application runs an order of magnitude slower when using the instrumentation that is built into AOSP. You can see this in the following figure.
 
-<p align="center"><img src="https://github.com/uber/nanoscope/blob/master/images/android_studio_comparison.gif?raw=true" alt="Android Studio comparison"/></p>
+<p align="center"><img src="https://github.com/uber/nanoscope/blob/master/images/android_studio_comparison.gif?raw=true" alt="Android Studio comparison" width="500"/></p>
 
 _This makes Android Studio's instrumentation unsuitable for answering the questions posted at the top of this page._
 
 ### Sampling
-When running sampling, every single sample requires unwinding the stack frame. This means each sample takes O(STACK_DEPTH) time. This overhead isn't a big concern if you are sampling periodically. However, if you are trying to answer question (1) from the top of this document you would need to sample so frequently that you'll distort the behavior of your application and draw incorrect conclusions.
+To illustrate the problems with sampling, imagine we want to instrument the behavior of some example function call. 
 
-This sampling overhead is particularly noticeable if you are using the sampling that ships with Android Studio since the default Android stack unwinder eagerly does name lookups. A custom stack unwinder, like the one used in [Profilo](https://github.com/facebookincubator/profilo), can be a lot faster. But it still can't give you a complete picture when used to profile a single app run.
+Accurately tracing the behavior of this example function and its subfunctions requires 40 measurements if you use function tracing. This is shown below.  
 
-_This makes sampling approaches unsuitable for answering the questions posted at the top of this page when used during local development._
+<p align="center"><img src="https://github.com/uber/nanoscope/blob/master/images/first.png?raw=true" alt="Accurate tracing"  width="500"/></p>
+
+Now, instead imagine we wanted to instrument this function using sampling. If we want a similar amount of information, we must sample at a period at least as high as the above tracing example. The following figure shows the information we gather from this. In this figure, the function timing is only a little distorted. We only miss a few subfunction calls.
+
+<p align="center"><img src="https://github.com/uber/nanoscope/blob/master/images/second.png?raw=true" alt="Accurate sampling" width="500"/></p>
+
+In practice the sampling period cannot be as small as the instrumentation period. Consider the work that needs to be done to obtain each measurement:
+* Tracing: Store a reference to the function name. Read from a virtual register to obtain a timestamp and store it.
+* Sampling: Read and store the function name then recursively lookup the parent function and analyze it. Store all these function names. Read from a virtual register to obtain a timestamp and store it.
+
+Each measurement is roughly STACK_DEPTH times more expensive in an efficient sampling implementation then an efficient tracing implementation. Therefore, in order to avoid significantly slowing down the program when using sampling we must perform significantly less measurements. The following diagram demonstrates the information we receive if we sample avg(STACK_DEPTH) times slower.
+
+<p align="center"><img src="https://github.com/uber/nanoscope/blob/master/images/third.png?raw=true" alt="Accurate sampling" width="500"/></p>
+
+We receive a less useful information in a single sampling run than a single tracing run. _This makes sampling inconvenient for local usage during development or quick local analysis._
 
 ### Application Layer Instrumention
 You could instrument your own method calls directly inside your app. If you wanted to do this in a scalable way you could write a bytecode transform that adds instrumentation into every single method within your app as a build step ([ex1](https://www.youtube.com/watch?v=zuEYi7AyDXc), [ex2](https://code.facebook.com/posts/747457662026706/performance-instrumentation-for-android-apps/)).
