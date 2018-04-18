@@ -12,7 +12,9 @@ Lots of existing profilers exist. **Why write a new one**? Because existing prof
 ### Android Studio's Instrumentation
 Android Studio's instrumentation is built in a way that minimizes its overhead when it isn't being used. This is a smart tradeoff since instrumentation code is shipped as a part of every single phone regardless of whether the phones are ever used for debugging performance.
 
-However, when the instrumentation is enabled on an application it [prevents all JIT/AOT compiled code](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/instrumentation.h#L54) from running. Ie, your app runs using a line-by-line interpreter. This makes your app a couple times slower. In addition to this, for every single java method that is instrumented hundreds of additional C++ lines are executed ([some example lines](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/trace.cc#L915)). The overall effect: your application runs an order of magnitude slower when using the instrumentation that is built into AOSP.
+However, when the instrumentation is enabled on an application it [prevents all JIT/AOT compiled code](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/instrumentation.h#L54) from running. Ie, your app runs using a line-by-line interpreter. This makes your app a couple times slower. In addition to this, for every single java method that is instrumented hundreds of additional C++ lines are executed ([some example lines](https://github.com/uber/nanotracer-art/blob/666d121feca3fcf00ebf2f559ba99e0c8ceb6c64/runtime/trace.cc#L915)). The overall effect: your application runs an order of magnitude slower when using the instrumentation that is built into AOSP. You can see this in the following figure.
+
+<p align="center"><img src="https://github.com/uber/nanoscope/blob/master/images/android_studio_comparison.gif?raw=true" alt="Android Studio comparison"/></p>
 
 _This makes Android Studio's instrumentation unsuitable for answering the questions posted at the top of this page._
 
