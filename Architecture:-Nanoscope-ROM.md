@@ -121,7 +121,7 @@ class Test {
 
 #### Why not Google's [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview)?
 
-Nanoscope can easily generate millions of trace events. We found that Google's Trace Event Format was too verbose at this scale and slowed down the generation and parsing of the trace file. We do however understand the value of adopting existing formats which is why the Nanoscope Visualizer does support Trace Event Format.
+Nanoscope can easily generate millions of trace events. We found that Google's Trace Event Format was too verbose at this scale and slowed down the generation and parsing of the trace file.
 
 ## Trace Data Buffer
 
