@@ -9,7 +9,7 @@ Method tracing visualizer built to handle millions of calls.
 ## Overview
 
 [GitHub Repo](https://github.com/uber/nanoscope)
-    * [Visualizer Code](https://github.com/uber/nanoscope/blob/master/src/main/resources/index.html)
+* [Visualizer Code](https://github.com/uber/nanoscope/blob/master/src/main/resources/index.html)
 
 ### Background
 
