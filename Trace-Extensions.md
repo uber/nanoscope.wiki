@@ -1,4 +1,4 @@
-In addition efficient tracing of methods execution, as of recently Nanoscope supports gathering additional metrics about executing thread (and process). In order to enable collection of these additional metrics, Nanoscope ROM must be built from sources (see here for instructions).
+In addition efficient tracing of methods execution, as of recently Nanoscope supports gathering additional metrics about executing thread (and process). In order to enable collection of these additional metrics, Nanoscope ROM must be built from sources (see [[here | Building-from-Sources]] for instructions).
 
 Additional metrics are collected via sampling mechanism described below. Currently the following metrics are being collected:
 * CPU utilization for a given thread
