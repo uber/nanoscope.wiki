@@ -1,5 +1,3 @@
-# Trace Extensions
-
 In addition efficient tracing of methods execution, Nanoscope supports gathering additional metrics about executing thread (and process). Additional metrics are collected via sampling mechanism described below. Currently the following metrics are being collected:
 * CPU utilization for a given thread
 * number of major and minor page faults for a given thread
