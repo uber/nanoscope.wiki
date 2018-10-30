@@ -36,7 +36,7 @@ Default sampling interval is 1ms. In perf_timer sampling is based on wall clock 
 
 ## Log Files
 
-In additional to `data.ext` file, we will also be generating two additional files: `data.ext.timer` which contains all sample data and `data.ext.state` which contains state transition trace. Those two files will be consumed by the new version Nanoscope [Visualizer](https://github.com/uber/nanoscope). If sampling is not enabled, those two files will be empty.
+In additional to `data.ext` file, we will also be generating two additional files: `data.ext.timer` which contains all sample data and `data.ext.state` which contains state transition trace. Those two files will be consumed by the new version [Nanoscope Visualizer](https://github.com/uber/nanoscope). If sampling is not enabled, those two files will be empty.
 
 data.ext.timer is organized in the following format:
 Each row represents a sample, each sample is in the format of:
