@@ -18,7 +18,7 @@ Fork of AOSP that enables Nanoscope's extremely low-overhead method tracing.
 	* [Compiler](#compiler-1)
 		* [CodeGeneratorARM64](#codegeneratorarm64)
 		* [CodeGeneratorARM](#codegeneratorarm)
-* [Trace Extensions](#trace-extensions)
+* [[Trace Extensions | Trace-Extensions]]
 
 ## Overview
 
