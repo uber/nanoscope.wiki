@@ -22,7 +22,7 @@ thread in user-level code, increased safety affects fidelity of signal delivery 
 
 ## Usage
 
-Sampling only works on a real device and not on simulators. For some of the devices, may need to change the _kernel.perf_event_paranoid setting_:
+Sampling only works on a real device and not on simulators. For some of the devices, may need to change the _kernel.perf_event_paranoid setting_ (this has to be done each time the device is rebooted):
 
 `adb shell "echo -1 >/proc/sys/kernel/perf_event_paranoid"`
 
