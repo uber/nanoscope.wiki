@@ -18,7 +18,7 @@ Currently, Nanoscope supports two sampling mode:
 
 The **perf_timer** mode suffers from an apparent risk of a thread receiving a signal being interrupted during another system call which could result in an application crash, but we have never experienced
 this situation in practice. On the other hand, the **cpu_timer** mode is supposed to only interrupt a
-thread in user-level code, increased safety affects fidelity of signal delivery which is significantly lower than that of **perf_timer** mode.
+thread in user-level code, increased safety affects fidelity of signal delivery which is significantly lower than that of **perf_timer** mode - in some cases, with the level of observed thread's activity being low, trace may not be generated in **cpu_timer** mode for a few seconds.
 
 ## Usage
 
