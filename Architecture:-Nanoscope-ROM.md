@@ -61,7 +61,7 @@ adb shell setprop dev.nanoscope \'\'
 * `thread.cc`
 	* `Thread::SetThreadName(const char*)`
 
-The Java API is useful for controlling tracing programmatically. If you need reproducible trace start and end points, use this method instead of the System Property API.
+The Java API is useful for controlling tracing programmatically and/or if you want to trace a Thread that is not the Main Thread. If you need reproducible trace start and end points, use this method instead of the System Property API. Note that with this method, you do not need to run `nanoscope start/stop`.
 
 ###### Start Tracing
 
@@ -75,6 +75,10 @@ Thread.currentThread().setName("START_TRACING");
 // Data will be flushed to /data/data/com.example/files/data.txt
 Thread.currentThread().setName("STOP_TRACING:/data/data/com.example/files/data.txt");
 ```
+
+###### Viewing the Trace File
+
+When using the Java API, you do not need to run `nanoscope start/stop`. Once the data is flushed, pull the trace fill off the device and open it with `nanoscope open <tracefile>`.
 
 ##### Why use `Thread.setName()`?
 
